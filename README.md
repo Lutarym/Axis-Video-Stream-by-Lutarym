@@ -120,4 +120,4 @@ Komprimierung werden dort direkt an die Adresse angehängt.
 
 ## Lizenz
 
-GPLv3, siehe LICENSE.
+GNU General Public License v3.0 (GPL-3.0), siehe LICENSE.
