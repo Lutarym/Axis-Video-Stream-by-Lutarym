@@ -1,13 +1,13 @@
 {
   "domain": "axis_zipstream",
   "name": "Axis Zipstream",
-  "version": "0.1.0",
-  "documentation": "https://github.com/Lutarym/Axis-Video-Stream-by-Lutarym",
-  "issue_tracker": "https://github.com/Lutarym/Axis-Video-Stream-by-Lutarym/issues",
   "codeowners": ["@Lutarym"],
   "config_flow": true,
-  "iot_class": "local_polling",
-  "integration_type": "device",
   "dependencies": ["stream"],
-  "requirements": []
+  "documentation": "https://github.com/Lutarym/Axis-Video-Stream-by-Lutarym",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/Lutarym/Axis-Video-Stream-by-Lutarym/issues",
+  "requirements": [],
+  "version": "0.1.0"
 }
