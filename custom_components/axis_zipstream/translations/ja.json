@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Axisカメラに接続",
+        "description": "カメラのアドレスとログイン情報を入力してください。この統合はカメラの設定を読み取り、専用のストリームプロファイルを作成します。既存のプロファイルとカメラ全体の設定は変更されません。",
+        "data": {
+          "host": "IPアドレスまたはホスト名",
+          "username": "ユーザー名",
+          "password": "パスワード",
+          "port": "HTTPポート"
+        }
+      },
+      "reauth_confirm": {
+        "title": "カメラに再ログイン",
+        "description": "カメラ {host} が保存済みのログイン情報を拒否しました。",
+        "data": {
+          "username": "ユーザー名",
+          "password": "パスワード"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "このアドレスのカメラに接続できません。",
+      "invalid_auth": "カメラがユーザー名またはパスワードを拒否しました。",
+      "unknown": "予期しないエラーです。詳細はHome Assistantのログを確認してください。"
+    },
+    "abort": {
+      "already_configured": "このカメラはすでに設定されています。",
+      "reauth_successful": "新しいログイン情報を保存しました。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "ストリーム設定",
+        "description": "これらの値はストリームプロファイル「HomeAssistant」にのみ書き込まれます。他のストリームプロファイルとカメラ全体の設定は変更されません。",
+        "data": {
+          "resolution": "解像度",
+          "fps": "フレームレート(fps)",
+          "compression": "圧縮",
+          "videozstrength": "Zipstream強度",
+          "videozfpsmode": "Zipstream FPSモード",
+          "videozgopmode": "Zipstream GOPモード"
+        },
+        "data_description": {
+          "compression": "Axisの推奨値は30です。値が大きいほど圧縮が強くなります。",
+          "videozstrength": "カメラから読み取った値です。値が大きいほど帯域幅を節約できます。",
+          "videozfpsmode": "Dynamicは動きが少ないときにフレームレートを下げます。クライアントによっては映像が止まって見えることがあります。",
+          "videozgopmode": "Dynamicではキーフレーム間隔が長くなることがあり、一部のプレーヤーではうまく再生できません。Fixedはどこでも動作します。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "stream_profile": {
+        "name": "ストリームプロファイル"
+      },
+      "resolution": {
+        "name": "解像度"
+      },
+      "zipstream_strength": {
+        "name": "Zipstream強度"
+      },
+      "zipstream_fps_mode": {
+        "name": "Zipstream FPSモード"
+      },
+      "zipstream_gop_mode": {
+        "name": "Zipstream GOPモード"
+      },
+      "videocodec": {
+        "name": "ビデオコーデック"
+      },
+      "transport": {
+        "name": "伝送方式",
+        "state": {
+          "rtsp": "RTSP (H.264)",
+          "http": "HTTP (Motion JPEG)"
+        }
+      }
+    },
+    "number": {
+      "fps": {
+        "name": "フレームレート"
+      },
+      "compression": {
+        "name": "圧縮"
+      }
+    }
+  }
+}

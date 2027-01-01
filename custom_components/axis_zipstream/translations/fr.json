@@ -1,0 +1,92 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Se connecter à la caméra Axis",
+        "description": "Saisissez l'adresse et les identifiants de la caméra. L'intégration lit la configuration de la caméra et crée son propre profil de flux. Les profils existants et les réglages globaux de la caméra restent inchangés.",
+        "data": {
+          "host": "Adresse IP ou nom d'hôte",
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe",
+          "port": "Port HTTP"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Se reconnecter à la caméra",
+        "description": "La caméra {host} a refusé les identifiants enregistrés.",
+        "data": {
+          "username": "Nom d'utilisateur",
+          "password": "Mot de passe"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "La caméra est injoignable à cette adresse.",
+      "invalid_auth": "La caméra a refusé le nom d'utilisateur ou le mot de passe.",
+      "unknown": "Erreur inattendue. Consultez le journal de Home Assistant pour plus de détails."
+    },
+    "abort": {
+      "already_configured": "Cette caméra est déjà configurée.",
+      "reauth_successful": "Les nouveaux identifiants ont été enregistrés."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Réglages du flux",
+        "description": "Ces valeurs sont écrites uniquement dans le profil de flux HomeAssistant. Les autres profils de flux et les réglages globaux de la caméra ne sont pas modifiés.",
+        "data": {
+          "resolution": "Résolution",
+          "fps": "Fréquence d'images (ips)",
+          "compression": "Compression",
+          "videozstrength": "Intensité Zipstream",
+          "videozfpsmode": "Mode FPS Zipstream",
+          "videozgopmode": "Mode GOP Zipstream"
+        },
+        "data_description": {
+          "compression": "Axis recommande 30. Plus la valeur est élevée, plus la compression est forte.",
+          "videozstrength": "Lu depuis la caméra. Plus la valeur est élevée, plus la bande passante économisée est importante.",
+          "videozfpsmode": "Dynamic réduit la fréquence d'images lorsqu'il y a peu de mouvement. Dans certains clients, le flux peut alors sembler figé.",
+          "videozgopmode": "Dynamic peut produire de longs intervalles entre images clés, que certains lecteurs gèrent mal. Fixed fonctionne partout."
+        }
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "stream_profile": {
+        "name": "Profil de flux"
+      },
+      "resolution": {
+        "name": "Résolution"
+      },
+      "zipstream_strength": {
+        "name": "Intensité Zipstream"
+      },
+      "zipstream_fps_mode": {
+        "name": "Mode FPS Zipstream"
+      },
+      "zipstream_gop_mode": {
+        "name": "Mode GOP Zipstream"
+      },
+      "videocodec": {
+        "name": "Codec vidéo"
+      },
+      "transport": {
+        "name": "Transmission",
+        "state": {
+          "rtsp": "RTSP (H.264)",
+          "http": "HTTP (Motion JPEG)"
+        }
+      }
+    },
+    "number": {
+      "fps": {
+        "name": "Fréquence d'images"
+      },
+      "compression": {
+        "name": "Compression"
+      }
+    }
+  }
+}
