@@ -1,6 +1,6 @@
 {
   "domain": "axis_zipstream",
-  "name": "Axis Zipstream",
+  "name": "Axis Zipstream by Lutarym",
   "codeowners": ["@Lutarym"],
   "config_flow": true,
   "dependencies": ["stream"],

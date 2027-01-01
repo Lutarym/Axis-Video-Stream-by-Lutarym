@@ -1,4 +1,4 @@
-# Axis Zipstream
+# Axis Zipstream by Lutarym
 
 Home Assistant Integration für Axis Kameras. Steuert Zipstream und Bildrate
 über ein eigenes Stream-Profil, ohne bestehende Kameraeinstellungen zu ändern.
@@ -32,7 +32,7 @@ Station, unberührt.
 1. Ordner `custom_components/axis_zipstream` nach
    `<config>/custom_components/` kopieren.
 2. Home Assistant neu starten.
-3. Einstellungen, Geräte & Dienste, Integration hinzufügen, "Axis Zipstream".
+3. Einstellungen, Geräte & Dienste, Integration hinzufügen, "Axis Zipstream by Lutarym".
 
 ## Konfiguration
 
