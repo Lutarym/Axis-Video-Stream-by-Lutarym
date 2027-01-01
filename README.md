@@ -1,123 +1,126 @@
 # Axis Zipstream by Lutarym
 
-Home Assistant Integration für Axis Kameras. Steuert Zipstream und Bildrate
-über ein eigenes Stream-Profil, ohne bestehende Kameraeinstellungen zu ändern.
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
-## Getestet mit
+Home Assistant integration for Axis cameras. Controls Zipstream and frame rate
+through its own stream profile without changing existing camera settings.
+
+## Tested with
 
 - AXIS P3225-LVE Mk II, AXIS OS 9.80.121
 
-Andere Axis Kameras mit VAPIX funktionieren voraussichtlich, sind aber nicht
-getestet.
+Other Axis cameras with VAPIX will probably work but have not been tested.
 
-## Was die Integration tut
+## What the integration does
 
-- Liest beim Einrichten Modell, Seriennummer, `Image.I0.MPEG`, alle
-  Stream-Profile und alle installierten ACAP-Anwendungen aus der Kamera.
-  Entitäten werden erst danach angelegt.
-- Legt ein eigenes Stream-Profil namens `HomeAssistant` an.
-- Schreibt Parameteränderungen ausschließlich in dieses Profil.
-- Bietet eine Auswahl, welches Stream-Profil live angezeigt wird.
+- During setup it reads the model, serial number, `Image.I0.MPEG`, all
+  stream profiles and all installed ACAP applications from the camera.
+  Entities are only created afterwards.
+- It creates its own stream profile named `HomeAssistant`.
+- It writes parameter changes only to this profile.
+- It offers a selection of which stream profile is shown live.
 
-## Was die Integration nicht tut
+## What the integration does not do
 
-- Sie schreibt keine globalen Kameraparameter (`Image.I0.MPEG.*`).
-- Sie verändert keine fremden Stream-Profile.
+- It does not write any global camera parameters (`Image.I0.MPEG.*`).
+- It does not change any other stream profiles.
 
-Damit bleibt ein parallel laufender Recorder, etwa Synology Surveillance
-Station, unberührt.
+A recorder running in parallel, such as Synology Surveillance Station,
+therefore remains unaffected.
 
 ## Installation
 
-1. Ordner `custom_components/axis_zipstream` nach
-   `<config>/custom_components/` kopieren.
-2. Home Assistant neu starten.
-3. Einstellungen, Geräte & Dienste, Integration hinzufügen, "Axis Zipstream by Lutarym".
+1. Copy the folder `custom_components/axis_zipstream` to
+   `<config>/custom_components/`.
+2. Restart Home Assistant.
+3. Settings, Devices & services, Add integration, "Axis Zipstream by Lutarym".
 
-## Konfiguration
+## Configuration
 
-Beim Einrichten: Host, Benutzername, Passwort, optional Port.
+During setup: host, user name, password, optionally the port.
 
-Nachträglich änderbar über "Konfigurieren" am Integrationseintrag:
-Auflösung, Bildrate, Komprimierung, Zipstream Stärke, FPS-Modus, GOP-Modus.
+Can be changed later with "Configure" on the integration entry:
+resolution, frame rate, compression, Zipstream strength, FPS mode, GOP mode.
 
-Die Auswahlliste für die Zipstream Stärke wird zur Laufzeit aus der Kamera
-gelesen (`param.cgi?action=listdefinitions`). Meldet die Kamera nichts,
-greift eine Ersatzliste.
+The list for the Zipstream strength is read from the camera at runtime
+(`param.cgi?action=listdefinitions`). If the camera reports nothing, a
+fallback list is used.
 
-## Entitäten
+The interface is available in German, English, French and Japanese.
 
-| Entität | Typ | Bedeutung |
+## Entities
+
+Home Assistant forms the entity names from the language set there. The table shows the English names.
+
+| Entity | Type | Meaning |
 | --- | --- | --- |
-| `camera.<gerät>` | Camera | Livebild des ausgewählten Profils |
-| `select.<gerät>_stream_profil` | Select | Auswahl des Profils für das Livebild |
-| `sensor.<gerät>_<app>` | Sensor | Status einer installierten ACAP-Anwendung |
-| `select.<gerät>_auflösung` | Select | Auflösung, Liste aus der Kamera gelesen |
-| `select.<gerät>_videocodec` | Select | Codec, abgeleitet aus `Properties.Image.Format` |
-| `select.<gerät>_zipstream_stärke` | Select | Zipstream Stärke |
-| `select.<gerät>_zipstream_fps_modus` | Select | `fixed` oder `dynamic` |
-| `select.<gerät>_zipstream_gop_modus` | Select | `fixed` oder `dynamic` |
-| `number.<gerät>_bildrate` | Number | Bildrate 1 bis 30 |
-| `number.<gerät>_komprimierung` | Number | Komprimierungsgrad 0 bis 100 |
+| `camera.<device>` | Camera | Live image of the selected profile |
+| `select.<device>_stream_profile` | Select | Selection of the profile for the live image |
+| `sensor.<device>_<app>` | Sensor | Status of an installed ACAP application |
+| `select.<device>_resolution` | Select | Resolution, list read from the camera |
+| `select.<device>_video_codec` | Select | Codec, derived from `Properties.Image.Format` |
+| `select.<device>_zipstream_strength` | Select | Zipstream strength |
+| `select.<device>_zipstream_fps_mode` | Select | `fixed` or `dynamic` |
+| `select.<device>_zipstream_gop_mode` | Select | `fixed` or `dynamic` |
+| `number.<device>_frame_rate` | Number | Frame rate 1 to 30 |
+| `number.<device>_compression` | Number | Compression level 0 to 100 |
 
-Zipstream ist eine H.264 Technik. Sobald ein anderer Codec gewählt ist,
-werden die drei Zipstream-Entitäten als nicht verfügbar markiert und die
-`videoz*` Argumente nicht in das Profil geschrieben.
+Zipstream is an H.264 technology. As soon as another codec is selected, the
+three Zipstream entities are marked as unavailable and the `videoz*`
+arguments are not written to the profile.
 
-Alle Einstell-Entitäten schreiben ausschließlich in das Stream-Profil
-`HomeAssistant`. Die Auflösungsliste stammt aus
-`Properties.Image.Resolution`, die Liste der Zipstream-Stärken aus
-`param.cgi?action=listdefinitions`.
+All setting entities write only to the stream profile `HomeAssistant`. The
+list of resolutions comes from `Properties.Image.Resolution`, the list of
+Zipstream strengths from `param.cgi?action=listdefinitions`.
 
-Je installierter ACAP-Anwendung wird ein Diagnose-Sensor angelegt. Der Zustand
-ist der Status laut Kamera, etwa `Running`. Als Attribute stehen Hersteller,
-Version, ApplicationID, Lizenzstatus und die URL der Konfigurationsseite bereit.
+A diagnostic sensor is created for each installed ACAP application. Its state
+is the status reported by the camera, for example `Running`. The vendor,
+version, ApplicationID, licence status and the URL of the configuration page
+are available as attributes.
 
-Die Abfrage läuft nur, wenn die Kamera
-`Properties.EmbeddedDevelopment.Version` 1.20 oder neuer meldet.
+The query only runs if the camera reports
+`Properties.EmbeddedDevelopment.Version` 1.20 or later.
 
-## Übertragung wählen
+## Choosing the transport
 
-Zwei Entitäten bestimmen, wie das Livebild geliefert wird.
+Two entities determine how the live image is delivered.
 
-**Übertragung** (`select`)
+**Transport** (`select`)
 
-| Wert | Weg | Codec | Zipstream | Stream-Profil |
+| Value | Path | Codec | Zipstream | Stream profile |
 | --- | --- | --- | --- | --- |
-| `rtsp` | `/axis-media/media.amp` | wählbar | ja, bei H.264 | ja |
-| `http` | `/axis-cgi/mjpg/video.cgi` | immer Motion JPEG | nein | nein |
+| `rtsp` | `/axis-media/media.amp` | selectable | yes, with H.264 | yes |
+| `http` | `/axis-cgi/mjpg/video.cgi` | always Motion JPEG | no | no |
 
-**Videocodec** (`select`)
+**Video codec** (`select`)
 
-Nur bei `rtsp` bedienbar, sonst als nicht verfügbar markiert. Die Werte
-stammen aus `Properties.Image.Format`. Zipstream wirkt nur bei `h264`,
-deshalb sind die drei Zipstream-Entitäten bei einem anderen Codec ebenfalls
-nicht verfügbar.
+Only usable with `rtsp`, otherwise marked as unavailable. The values come from
+`Properties.Image.Format`. Zipstream only works with `h264`, so the three
+Zipstream entities are also unavailable with any other codec.
 
-Der HTTP-Weg kennt kein Stream-Profil. Auflösung, Bildrate und
-Komprimierung werden dort direkt an die Adresse angehängt.
+The HTTP path has no stream profile. Resolution, frame rate and compression
+are appended directly to the address there.
 
-## Verhalten bei mehreren Kameras
+## Behaviour with several cameras
 
-- Pro Kamera wird eine HTTP-Sitzung aufgebaut und wiederverwendet, nicht eine
-  je Anfrage.
-- Gleichzeitige Anfragen an dieselbe Kamera sind auf 2 begrenzt.
-- Fähigkeiten der Kamera (Auflösungen, Formate, Zipstream-Werte) werden
-  einmalig gelesen, nicht bei jeder Aktualisierung.
-- Standbilder werden nicht zwischengespeichert.
-- Die Vorschau nutzt den durchgehenden MJPEG-Stream der Kamera
-  (`/axis-cgi/mjpg/video.cgi`), nicht wiederholte Einzelbild-Anfragen.
-- Jede Kamera hat eigene Sitzung, eigene Drossel und eigenen Coordinator.
-  Mehrere Kameras werden gleichzeitig abgefragt, nicht nacheinander.
+- One HTTP session is opened and reused per camera, not one per request.
+- Simultaneous requests to the same camera are limited to 2.
+- The capabilities of the camera (resolutions, formats, Zipstream values) are
+  read once, not on every update.
+- Still images are not cached.
+- The preview uses the continuous MJPEG stream of the camera
+  (`/axis-cgi/mjpg/video.cgi`), not repeated single image requests.
+- Each camera has its own session, its own throttle and its own coordinator.
+  Several cameras are queried at the same time, not one after another.
 
-## Hinweise
+## Notes
 
-- `videozgopmode=dynamic` kann lange Keyframe-Abstände erzeugen. Manche Player
-  kommen damit schlecht zurecht. Voreinstellung ist deshalb `fixed`.
-- `videozfpsmode=dynamic` senkt die Bildrate bei wenig Bewegung. In manchen
-  Clients kann der Stream dadurch eingefroren wirken.
-- Digest-Authentifizierung benötigt aiohttp 3.12 oder neuer.
+- `videozgopmode=dynamic` can create long keyframe intervals. Some players
+  handle this badly. The default is therefore `fixed`.
+- `videozfpsmode=dynamic` lowers the frame rate when there is little motion.
+  In some clients the stream can look frozen as a result.
+- Digest authentication requires aiohttp 3.12 or later.
 
-## Lizenz
+## License
 
-GNU General Public License v3.0 (GPL-3.0), siehe LICENSE.
+GNU General Public License v3.0 (GPL-3.0), see LICENSE.
