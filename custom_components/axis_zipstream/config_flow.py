@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Mapping
 from typing import Any
 
 import voluptuous as vol
@@ -95,6 +96,57 @@ class AxisZipstreamConfigFlow(ConfigFlow, domain=DOMAIN):
             step_id="user", data_schema=USER_SCHEMA, errors=errors
         )
 
+    async def async_step_reauth(
+        self, entry_data: Mapping[str, Any]
+    ) -> ConfigFlowResult:
+        """Start over with the credentials after the camera rejected them."""
+        return await self.async_step_reauth_confirm()
+
+    async def async_step_reauth_confirm(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for new credentials and verify them against the camera."""
+        entry = self._get_reauth_entry()
+        errors: dict[str, str] = {}
+
+        if user_input is not None:
+            client = VapixClient(
+                hass=self.hass,
+                host=entry.data[CONF_HOST],
+                username=user_input[CONF_USERNAME],
+                password=user_input[CONF_PASSWORD],
+                port=entry.data.get(CONF_PORT, DEFAULT_PORT),
+            )
+            try:
+                await client.device_info()
+            except VapixAuthError:
+                errors["base"] = "invalid_auth"
+            except VapixConnectionError:
+                errors["base"] = "cannot_connect"
+            except VapixError:
+                _LOGGER.exception("Unexpected error talking to the camera")
+                errors["base"] = "unknown"
+            else:
+                return self.async_update_reload_and_abort(
+                    entry, data_updates=user_input
+                )
+            finally:
+                await client.async_close()
+
+        return self.async_show_form(
+            step_id="reauth_confirm",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_USERNAME, default=entry.data[CONF_USERNAME]
+                    ): str,
+                    vol.Required(CONF_PASSWORD): str,
+                }
+            ),
+            description_placeholders={"host": entry.data[CONF_HOST]},
+            errors=errors,
+        )
+
     @staticmethod
     @callback
     def async_get_options_flow(config_entry: ConfigEntry) -> AxisZipstreamOptionsFlow:
@@ -110,7 +162,16 @@ class AxisZipstreamOptionsFlow(OptionsFlow):
     ) -> ConfigFlowResult:
         """Show and store the options."""
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            # Codec, transport and active profile are set through entities and
+            # are not part of this form, so the existing options are kept.
+            return self.async_create_entry(
+                data={
+                    **self.config_entry.options,
+                    **user_input,
+                    OPT_FPS: int(user_input[OPT_FPS]),
+                    OPT_COMPRESSION: int(user_input[OPT_COMPRESSION]),
+                }
+            )
 
         coordinator = self.hass.data.get(DOMAIN, {}).get(self.config_entry.entry_id)
         allowed_zstrength = list(ZSTRENGTH_FALLBACK)

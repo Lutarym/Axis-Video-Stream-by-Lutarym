@@ -10,6 +10,14 @@
           "password": "Password",
           "port": "HTTP port"
         }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to the camera again",
+        "description": "The camera {host} rejected the stored credentials.",
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
       }
     },
     "error": {
@@ -18,7 +26,8 @@
       "unknown": "Unexpected error. Check the Home Assistant log for details."
     },
     "abort": {
-      "already_configured": "This camera is already set up."
+      "already_configured": "This camera is already set up.",
+      "reauth_successful": "The new credentials were saved."
     }
   },
   "options": {

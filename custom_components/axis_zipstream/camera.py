@@ -103,8 +103,8 @@ class AxisZipstreamCamera(AxisEntity, Camera):
         options = self._entry.options
         return {
             "resolution": str(options.get(OPT_RESOLUTION, DEFAULT_RESOLUTION)),
-            "fps": str(options.get(OPT_FPS, DEFAULT_FPS)),
-            "compression": str(options.get(OPT_COMPRESSION, DEFAULT_COMPRESSION)),
+            "fps": str(int(options.get(OPT_FPS, DEFAULT_FPS))),
+            "compression": str(int(options.get(OPT_COMPRESSION, DEFAULT_COMPRESSION))),
         }
 
     async def handle_async_mjpeg_stream(

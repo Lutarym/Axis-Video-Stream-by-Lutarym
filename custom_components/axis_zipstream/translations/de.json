@@ -10,6 +10,14 @@
           "password": "Passwort",
           "port": "HTTP-Port"
         }
+      },
+      "reauth_confirm": {
+        "title": "Neu an der Kamera anmelden",
+        "description": "Die Kamera {host} hat die gespeicherten Zugangsdaten abgelehnt.",
+        "data": {
+          "username": "Benutzername",
+          "password": "Passwort"
+        }
       }
     },
     "error": {
@@ -18,7 +26,8 @@
       "unknown": "Unerwarteter Fehler. Details stehen im Home Assistant Protokoll."
     },
     "abort": {
-      "already_configured": "Diese Kamera ist bereits eingerichtet."
+      "already_configured": "Diese Kamera ist bereits eingerichtet.",
+      "reauth_successful": "Die neuen Zugangsdaten wurden gespeichert."
     }
   },
   "options": {

@@ -40,7 +40,6 @@ from .vapix import (
     StreamProfile,
     VapixAuthError,
     VapixClient,
-    VapixConnectionError,
     VapixError,
 )
 
@@ -151,8 +150,8 @@ def build_profile_parameters(entry: ConfigEntry) -> dict[str, str]:
     params: dict[str, str] = {
         "videocodec": codec,
         "resolution": options.get(OPT_RESOLUTION, DEFAULT_RESOLUTION),
-        "fps": str(options.get(OPT_FPS, DEFAULT_FPS)),
-        "compression": str(options.get(OPT_COMPRESSION, DEFAULT_COMPRESSION)),
+        "fps": str(int(options.get(OPT_FPS, DEFAULT_FPS))),
+        "compression": str(int(options.get(OPT_COMPRESSION, DEFAULT_COMPRESSION))),
     }
 
     # Zipstream is an H.264 technology. Sending videoz* with another codec
@@ -210,7 +209,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         coordinator.device = await client.device_info()
     except VapixAuthError as err:
         raise ConfigEntryAuthFailed(str(err)) from err
-    except VapixConnectionError as err:
+    except VapixError as err:
+        # A camera that is still booting answers with errors such as HTTP 503.
+        # Retrying later covers that as well as an unreachable camera.
         raise ConfigEntryNotReady(str(err)) from err
 
     coordinator.supports_applications = await _async_supports_applications(client)

@@ -179,8 +179,8 @@ class VapixClient:
                             raise VapixError(f"HTTP {resp.status} for {path}")
                         self._use_digest = False
                         return await resp.read()
-            except aiohttp.ClientError as err:
-                raise VapixConnectionError(str(err)) from err
+            except (aiohttp.ClientError, TimeoutError) as err:
+                raise VapixConnectionError(str(err) or type(err).__name__) from err
 
         if not HAS_DIGEST_SUPPORT:
             raise VapixAuthError(
@@ -198,8 +198,8 @@ class VapixClient:
                     raise VapixError(f"HTTP {resp.status} for {path}")
                 self._use_digest = True
                 return await resp.read()
-        except aiohttp.ClientError as err:
-            raise VapixConnectionError(str(err)) from err
+        except (aiohttp.ClientError, TimeoutError) as err:
+            raise VapixConnectionError(str(err) or type(err).__name__) from err
 
     async def list_parameters(self, group: str) -> dict[str, str]:
         """Return a parameter group as a flat dict, without the 'root.' prefix."""
